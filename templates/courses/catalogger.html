@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div align="center" style="padding:40px;">
+  <div style="width:70%; background:#f9f9f9; padding:30px; border-radius:8px;">
+
+    <h2 style="color:black;">Course List</h2>
+    <br>
+
+    <table class="course-table" border="1" cellpadding="10" cellspacing="0" width="100%">
+      <tr style="background:#333; color:white;">
+        <th>Name</th>
+        <th>Specialization</th>
+        <th>Fee</th>
+        <th>Accredited</th>
+        <th>Action</th>
+      </tr>
+
+      {% for c in courses %}
+      <tr style="color:black;" align="center">
+        <td>{{ c.name }}</td>
+        <td>{{ c.spec }}</td>
+        <td>{{ c.fee }}</td>
+        <td>{{ c.accr }}</td>
+        <td>
+          <a href="/courses/delete/{{ c.id }}" onclick="return confirm('Are you Sure you want to delete this student?');" style="color:red;">Delete</a>
+          |
+          <a href="/courses/update/{{ c.id }}" style="color:blue;">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br>
+    <a href="/courses/add/" style="color:blue;">➕ Add Course</a>
+
+  </div>
+</div>
+
+{% endblock %}

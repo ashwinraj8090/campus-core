@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Core</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles/base.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/students/list">Students</a>
+        <a href="/courses/catalog">Courses</a>
+        <a href="/contact/">Contact</a>
+        
+        <div class="navbar-right">
+            {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post">
+                <span>{{ user.username }}</span>
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}
+        {# Child content will appear here #}
+        {% endblock %}
+    </main>
+
+    <footer>
+        &copy; 2025 Campus Core. All rights reserved by Ashwin
+    </footer>
+</body>
+</html>
